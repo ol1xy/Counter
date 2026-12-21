@@ -6,7 +6,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
-
+import android.view.View
 import androidx.lifecycle.ViewModelProvider
 
 
@@ -29,10 +29,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun observeViewModel() {
-        // TODO: сделать отображение изменённых данных
+        val tvCounter = findViewById<TextView>(R.id.text_counter)
+        viewModel.counter.observe(this) { value ->
+            tvCounter.text = value.toString()
+        }
     }
 
     fun initView() {
-    // TODO: добавить обработчик
+        val btnIncrement = findViewById<Button>(R.id.btn_increment)
+        btnIncrement.setOnClickListener {
+            viewModel.onIncrementClicked()
+        }
     }
 }
