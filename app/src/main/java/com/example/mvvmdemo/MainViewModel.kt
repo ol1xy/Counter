@@ -4,7 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 
 class MainViewModel: ViewModel() {
-    val counter = MutableLiveData<Int>()
+    val counter = MutableLiveData(0)
     // Can also be written as:
     // val counter: LiveData<Int> = MutableLiveData<Int>()
 
